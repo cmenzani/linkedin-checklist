@@ -1,157 +1,371 @@
-
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist venerdì LinkedIn</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;background:transparent;padding:4px 0 20px;}
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
 
-  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;}
-  .top h2{font-size:15px;font-weight:600;color:var(--color-text-primary);}
-  .top .day{font-size:12px;color:var(--color-text-secondary);}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  .banner{background:var(--color-background-warning);border:0.5px solid var(--color-border-warning);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--color-text-warning);}
-  .banner strong{display:block;font-weight:500;margin-bottom:1px;}
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0f1117;
+    color: #e8ecf4;
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+  }
 
-  .progress-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
-  .progress-bar{flex:1;height:4px;background:var(--color-border-tertiary);border-radius:4px;overflow:hidden;}
-  .progress-fill{height:100%;background:var(--color-text-success);border-radius:4px;transition:width .3s;}
-  .progress-label{font-size:12px;color:var(--color-text-secondary);white-space:nowrap;min-width:36px;text-align:right;font-variant-numeric:tabular-nums;}
+  .container { max-width: 620px; margin: 0 auto; }
 
-  .section-label{font-size:10px;font-weight:600;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.9px;margin:14px 0 7px;}
+  .header { margin-bottom: 24px; }
+  .header h1 { font-size: 22px; font-weight: 600; letter-spacing: -.3px; margin-bottom: 4px; }
+  .header .date { font-size: 13px; color: #6b7694; font-family: 'DM Mono', monospace; }
 
-  .item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);margin-bottom:6px;cursor:pointer;transition:opacity .2s,border-color .15s;user-select:none;}
-  .item:hover{border-color:var(--color-border-secondary);}
-  .item.done{opacity:.45;}
-  .item.done .item-main strong{text-decoration:line-through;}
+  .banner {
+    background: rgba(247,201,79,.08);
+    border: 1px solid rgba(247,201,79,.25);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #f7c94f;
+    display: none;
+  }
+  .banner strong { display: block; font-weight: 600; margin-bottom: 2px; font-size: 14px; }
 
-  .item-check{width:16px;height:16px;border:1.5px solid var(--color-border-primary);border-radius:4px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
-  .item.done .item-check{background:var(--color-background-success);border-color:var(--color-border-success);}
-  .item-check svg{display:none;}
-  .item.done .item-check svg{display:block;}
+  .progress-wrap {
+    background: #181c27;
+    border: 1px solid #2a3045;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .progress-top span { font-size: 13px; font-weight: 500; }
+  .progress-top .pct { font-family: 'DM Mono', monospace; font-size: 13px; color: #4f8ef7; }
+  .progress-bar { background: #2a3045; border-radius: 4px; height: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: #3ecf8e; border-radius: 4px; transition: width .4s ease; width: 0%; }
 
-  .item-main strong{font-size:13px;font-weight:500;color:var(--color-text-primary);display:block;line-height:1.4;}
-  .item-main span{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+  .section { margin-bottom: 20px; }
+  .section-title {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6b7694;
+    padding: 0 2px;
+    margin-bottom: 8px;
+  }
 
-  .where{display:inline-block;margin-top:3px;font-size:10px;font-weight:500;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:4px;padding:1px 6px;color:var(--color-text-secondary);}
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    background: #181c27;
+    border: 1px solid #2a3045;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: border-color .15s, opacity .2s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .item:hover { border-color: #3a4460; }
+  .item:active { opacity: .8; }
+  .item.done { opacity: .4; }
+  .item.done .item-title { text-decoration: line-through; color: #6b7694; }
 
-  .footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap;gap:8px;}
-  .btn-reset{background:none;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);border-radius:var(--border-radius-md);padding:7px 14px;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:all .2s;}
-  .btn-reset:hover{border-color:var(--color-border-secondary);color:var(--color-text-primary);}
-  .done-msg{font-size:12px;color:var(--color-text-success);opacity:0;transition:opacity .3s;}
-  .done-msg.show{opacity:1;}
+  .checkbox {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #3a4460;
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s;
+    background: transparent;
+  }
+  .item.done .checkbox {
+    background: #3ecf8e;
+    border-color: #3ecf8e;
+  }
+  .checkmark {
+    display: none;
+    width: 10px;
+    height: 8px;
+  }
+  .item.done .checkmark { display: block; }
+
+  .item-body { flex: 1; min-width: 0; }
+  .item-title { font-size: 13px; font-weight: 500; line-height: 1.4; margin-bottom: 3px; color: #e8ecf4; }
+  .item-sub { font-size: 11px; color: #6b7694; line-height: 1.5; }
+  .tag {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    background: #1e2334;
+    border: 1px solid #2a3045;
+    border-radius: 4px;
+    padding: 1px 7px;
+    color: #8891aa;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .footer { margin-top: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .btn-reset {
+    background: none;
+    border: 1px solid #2a3045;
+    color: #6b7694;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-reset:hover { border-color: #3a4460; color: #e8ecf4; }
+
+  .done-msg {
+    font-size: 13px;
+    color: #3ecf8e;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .done-msg.show { opacity: 1; }
+
+  @media (max-width: 480px) {
+    body { padding: 16px 12px 40px; }
+    .header h1 { font-size: 18px; }
+  }
 </style>
+</head>
+<body>
+<div class="container">
 
-<div class="top">
-  <h2>Checklist venerdì LinkedIn</h2>
-  <span class="day" id="today-label"></span>
-</div>
+  <div class="header">
+    <h1>Checklist venerdì LinkedIn</h1>
+    <div class="date" id="today"></div>
+  </div>
 
-<div id="friday-banner"></div>
+  <div class="banner" id="banner">
+    <strong>Buon venerdì!</strong>
+    Ci vogliono circa 10 minuti. Segui i passaggi nell'ordine.
+  </div>
 
-<div class="progress-row">
-  <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
-  <span class="progress-label" id="prog-label">0 / 0</span>
-</div>
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>Progresso</span>
+      <span class="pct" id="pct">0 / 10</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="prog-fill"></div>
+    </div>
+  </div>
 
-<div id="list"></div>
+  <div class="section">
+    <div class="section-title">Prima di aprire lo spreadsheet</div>
 
-<div class="footer">
-  <button class="btn-reset" onclick="resetAll()">Azzera tutto</button>
-  <span class="done-msg" id="done-msg">✓ Checklist completata!</span>
+    <div class="item" id="t1" onclick="toggle('t1')">
+      <div class="checkbox">
+        <svg class="checkmark" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="item-body">
+        <div class="item-title">Apri LinkedIn → sezione Analisi</div>
+        <div class="item-sub">Dal profilo scorri fino al box "Analisi" e clicca Mostra tutto</div>
+        <span class="tag">LinkedIn profilo</span>
+      </div>
+    </div>
+
+    <div class="item" id="t2" onclick="toggle('t2')">
+      <div class="checkbox">
+        <svg class="checkmark" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="item-body">
+        <div class="item-title">Esporta il CSV delle impressioni</div>
+        <div class="item-sub">Clicca su Esporta in alto a destra nella pagina Analisi</div>
+        <span class="tag">LinkedIn Analytics</span>
+      </div>
+    </div>
+
+    <div class="item" id="t3" onclick="toggle('t3')">
+      <div class="checkbox">
+        <svg class="checkmark" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="item-body">
+        <div class="item-title">Nota il numero di connessioni totali</div>
+        <div class="item-sub">Visibile direttamente nel profilo sotto il nome</div>
+        <span class="tag">LinkedIn profilo</span>
+      </div>
+    </div>
+
+    <div class="item" id="t4" onclick="toggle('t4')">
+      <div class="checkbox">
+        <svg class="checkmark" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="item-body">
+        <div class="item-title">Copia le visite al profilo (ultimi 7gg)</div>
+        <div class="item-sub">Nella pagina Analisi, riquadro "Visualizzazioni del profilo"</div>
+        <span class="tag">LinkedIn Analytics</span>
+      </div>
+    </div>
+
+    <div class="item" id="t5" onclick="toggle('t5')">
+      <div class="checkbox">
+        <svg class="checkmark" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="item-body">
+        <div class="item-title">Leggi il tuo SSI score</div>
+        <div class="item-sub">Vai su linkedin.com/sales/ssi e annota il punteggio</div>
+        <span class="tag">linkedin.com/sales/ssi</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Compila lo spreadsheet di Fabio</div>
+
+    <div class="item" id="t6" onclick="toggle('t6')">
+      <div class="checkbox">
+        <svg class="checkmark" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="item-body">
+        <div class="item-title">Inserisci connessioni, visite profilo e SSI</div>
+        <div class="item-sub">Riga della settimana corrente nel Report Social Selling</div>
+        <span class="tag">Spreadsheet Fabio</span>
+      </div>
+    </div>
+
+    <div class="item" id="t7" onclick="toggle('t7')">
+      <div class="checkbox">
+        <svg class="checkmark" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="item-body">
+        <div class="item-title">Inserisci inviti inviati e accettati (con e senza messaggio)</div>
+        <div class="item-sub">Conta manualmente da Sales Navigator o dalle notifiche</div>
+        <span class="tag">Spreadsheet Fabio</span>
+      </div>
+    </div>
+
+    <div class="item" id="t8" onclick="toggle('t8')">
+      <div class="checkbox">
+        <svg class="checkmark" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="item-body">
+        <div class="item-title">Inserisci presentazioni inviate e call fissate</div>
+        <div class="item-sub">Guarda la cronologia messaggi e il calendario della settimana</div>
+        <span class="tag">Spreadsheet Fabio</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Revisione rapida prima di chiudere</div>
+
+    <div class="item" id="t9" onclick="toggle('t9')">
+      <div class="checkbox">
+        <svg class="checkmark" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="item-body">
+        <div class="item-title">Rispondi ai commenti pendenti sui post</div>
+        <div class="item-sub">Controlla le notifiche LinkedIn degli ultimi 7 giorni</div>
+        <span class="tag">LinkedIn notifiche</span>
+      </div>
+    </div>
+
+    <div class="item" id="t10" onclick="toggle('t10')">
+      <div class="checkbox">
+        <svg class="checkmark" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="item-body">
+        <div class="item-title">Pianifica almeno un post per la prossima settimana</div>
+        <div class="item-sub">Basta un appunto: argomento e angolo narrativo</div>
+        <span class="tag">Note / Claude</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button class="btn-reset" onclick="resetAll()">Azzera tutto</button>
+    <span class="done-msg" id="done-msg">✓ Checklist completata!</span>
+  </div>
+
 </div>
 
 <script>
-const ITEMS = [
-  {
-    section: 'Prima di aprire lo spreadsheet',
-    tasks: [
-      { id:'t1', text:'Apri LinkedIn → sezione Analisi', sub:'Dal profilo scorri fino al box "Analisi" e clicca Mostra tutto', where:'LinkedIn profilo' },
-      { id:'t2', text:'Esporta il CSV delle impressioni', sub:'Clicca su Esporta in alto a destra nella pagina Analisi', where:'LinkedIn Analytics' },
-      { id:'t3', text:'Nota il numero di connessioni totali', sub:'Visibile direttamente nel profilo sotto il nome', where:'LinkedIn profilo' },
-      { id:'t4', text:'Copia le visite al profilo (ultimi 7gg)', sub:'Nella pagina Analisi, riquadro "Visualizzazioni del profilo"', where:'LinkedIn Analytics' },
-      { id:'t5', text:'Leggi il tuo SSI score', sub:'Vai su linkedin.com/sales/ssi e annota il punteggio', where:'linkedin.com/sales/ssi' },
-    ]
-  },
-  {
-    section: 'Compila lo spreadsheet di Fabio',
-    tasks: [
-      { id:'t6', text:'Inserisci connessioni, visite profilo e SSI', sub:'Riga della settimana corrente nel Report Social Selling', where:'Spreadsheet Fabio' },
-      { id:'t7', text:'Inserisci inviti inviati e accettati (con e senza messaggio)', sub:'Conta manualmente da Sales Navigator o dalle notifiche', where:'Spreadsheet Fabio' },
-      { id:'t8', text:'Inserisci presentazioni inviate e call fissate', sub:'Guarda la cronologia messaggi e il calendario della settimana', where:'Spreadsheet Fabio' },
-    ]
-  },
-  {
-    section: 'Revisione rapida prima di chiudere',
-    tasks: [
-      { id:'t9', text:'Rispondi ai commenti pendenti sui post', sub:'Controlla le notifiche LinkedIn degli ultimi 7 giorni', where:'LinkedIn notifiche' },
-      { id:'t10', text:'Pianifica almeno un post per la prossima settimana', sub:'Basta un appunto: argomento e angolo narrativo', where:'Note / Claude' },
-    ]
-  }
-];
+  const IDS = ['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10'];
+  const KEY = 'linkedin_cl_v3';
 
-const KEY = 'fri_checklist_v2';
-let state = {};
-
-async function load() {
-  try { const r = await window.storage.get(KEY); if(r) state = JSON.parse(r.value); } catch(e){}
-  render();
-}
-
-async function save() {
-  try { await window.storage.set(KEY, JSON.stringify(state)); } catch(e){}
-}
-
-function render() {
-  // day label
-  const now = new Date();
-  document.getElementById('today-label').textContent = now.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
-
-  // friday banner
-  if (now.getDay() === 5) {
-    document.getElementById('friday-banner').innerHTML = `<div class="banner"><strong>Buon venerdì!</strong>Ci vogliono circa 10 minuti. Segui i passaggi nell'ordine.</div>`;
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { return {}; }
   }
 
-  // list
-  let html = '';
-  ITEMS.forEach(section => {
-    html += `<div class="section-label">${section.section}</div>`;
-    section.tasks.forEach(task => {
-      const done = !!state[task.id];
-      html += `<div class="item ${done?'done':''}" onclick="toggle('${task.id}')">
-        <div class="item-check">
-          <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="item-main">
-          <strong>${task.text}</strong>
-          <span>${task.sub}</span>
-          <span class="where">${task.where}</span>
-        </div>
-      </div>`;
+  function saveState(s) {
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e) {}
+  }
+
+  let state = loadState();
+
+  function render() {
+    const done = IDS.filter(id => state[id]).length;
+    IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('done', !!state[id]);
     });
+    document.getElementById('prog-fill').style.width = Math.round(done / IDS.length * 100) + '%';
+    document.getElementById('pct').textContent = done + ' / ' + IDS.length;
+    document.getElementById('done-msg').classList.toggle('show', done === IDS.length);
+  }
+
+  function toggle(id) {
+    state[id] = !state[id];
+    saveState(state);
+    render();
+  }
+
+  function resetAll() {
+    state = {};
+    saveState(state);
+    render();
+  }
+
+  // Data e banner venerdì
+  const now = new Date();
+  document.getElementById('today').textContent = now.toLocaleDateString('it-IT', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
   });
-  document.getElementById('list').innerHTML = html;
+  if (now.getDay() === 5) {
+    document.getElementById('banner').style.display = 'block';
+  }
 
-  // progress
-  const all = ITEMS.flatMap(s => s.tasks);
-  const done = all.filter(t => state[t.id]).length;
-  const total = all.length;
-  document.getElementById('prog-fill').style.width = `${Math.round(done/total*100)}%`;
-  document.getElementById('prog-label').textContent = `${done} / ${total}`;
-
-  const msg = document.getElementById('done-msg');
-  msg.classList.toggle('show', done === total);
-}
-
-async function toggle(id) {
-  state[id] = !state[id];
-  await save();
   render();
-}
-
-async function resetAll() {
-  state = {};
-  await save();
-  render();
-}
-
-load();
 </script>
+</body>
+</html>
